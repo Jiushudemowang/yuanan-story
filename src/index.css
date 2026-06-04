@@ -21,8 +21,11 @@ body {
 }
 
 /* Prevent scene SVGs/elements from blocking dialogue UI interactions.
-   Only buttons, links, inputs, and explicitly interactive elements receive pointer events. */
-* {
+   Scene canvases, the React root wrapper, and their descendants ignore pointer events;
+   interactive UI elements remain clickable. */
+.scene-canvas,
+.scene-canvas *,
+body > div {
   pointer-events: none;
 }
 

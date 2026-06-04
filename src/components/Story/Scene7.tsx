@@ -124,7 +124,7 @@ function AlarmClock({ className = '' }: { className?: string }) {
 
 export default function Scene7() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       {/* 墙壁 — 清晨 */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F0] via-[#FFE4B5] to-[#FDF6E3]" />
 

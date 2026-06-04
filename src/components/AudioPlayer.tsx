@@ -49,7 +49,7 @@ export default function AudioPlayer({ src, autoPlay = false }: AudioPlayerProps)
 
   return (
     <>
-      <audio ref={audioRef} src={src} loop />
+      <audio ref={audioRef} src="./长岛的海.mp3" loop />
       
       <motion.div
         className="fixed bottom-20 right-4 z-50 flex items-center gap-2 pointer-events-auto"

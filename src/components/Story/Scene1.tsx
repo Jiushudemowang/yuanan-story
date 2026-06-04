@@ -79,7 +79,7 @@ function CharacterFriend({ className = '' }: { className?: string }) {
 
 export default function Scene1() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F0] via-[#FDF6E3] to-[#F5E6D3]" />
 
       <div className="absolute bottom-32 left-0 right-0 h-20">

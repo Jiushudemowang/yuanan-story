@@ -90,7 +90,7 @@ export default function GamePage({ onBack, playMusic = false }: GamePageProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="relative min-h-screen overflow-hidden pointer-events-none [&_*]:pointer-events-none"
+      className="relative min-h-screen overflow-hidden scene-canvas"
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -99,13 +99,13 @@ export default function GamePage({ onBack, playMusic = false }: GamePageProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8 }}
-          className="absolute inset-0"
+          className="absolute inset-0 scene-canvas"
         >
           <CurrentSceneComponent />
         </motion.div>
       </AnimatePresence>
 
-      <AudioPlayer src="/长岛的海.mp3" autoPlay={playMusic} />
+      <AudioPlayer src="./长岛的海.mp3" autoPlay={playMusic} />
 
       <motion.button
         whileHover={{ scale: 1.05 }}

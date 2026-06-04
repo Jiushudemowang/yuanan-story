@@ -178,7 +178,7 @@ function Cloud({ x, y, scale = 1 }: { x: string; y: string; scale?: number }) {
 
 export default function Scene6() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       {/* 天空 */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#87CEEB] via-[#B0E0E6] to-[#E0F7FA]" />
 

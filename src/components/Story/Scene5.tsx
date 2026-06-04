@@ -157,7 +157,7 @@ function WallCanvas({ className = '' }: { className?: string }) {
 
 export default function Scene5() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       {/* 墙壁 — 画室暖白（淡淡的颜料痕迹） */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F0] via-[#FDF6E3] to-[#F5E6D3]" />
       {/* 颜料痕迹叠加 */}

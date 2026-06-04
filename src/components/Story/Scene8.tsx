@@ -201,7 +201,7 @@ function TwinklingStars() {
 
 export default function Scene8() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       {/* 墙壁 — 夜晚暖暗 */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#2D2420] via-[#3D2B20] to-[#4A3520]" />
 

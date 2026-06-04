@@ -133,7 +133,7 @@ function SketchPaper({ className = '' }: { className?: string }) {
 
 export default function Scene2() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       {/* 墙壁 — 温暖的夜晚 */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#2D2420] via-[#3D3225] to-[#4A3B2F]" />
 

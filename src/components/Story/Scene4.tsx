@@ -82,7 +82,7 @@ function TreeBranches() {
 
 export default function Scene4() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden scene-canvas">
       {/* 墙壁 — 明亮的白天 */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#F0F8FF] via-[#FFFEF0] to-[#FDF6E3]" />
 
