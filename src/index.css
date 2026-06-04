@@ -36,8 +36,12 @@ textarea,
 select,
 [role="button"],
 [role="link"],
-.pointer-events-auto {
-  pointer-events: auto;
+.pointer-events-auto,
+body > div button,
+body > div a,
+body > div input,
+body > div [role="button"] {
+  pointer-events: auto !important;
 }
 
 .pixel-text {
