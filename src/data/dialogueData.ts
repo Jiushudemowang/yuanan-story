@@ -1063,15 +1063,15 @@ export const dialogueData: Dialogue[] = [
     text: '高考前的那个夏天，我们约定了很多事。约定一起看海，约定一起看画展，约定无论多久都要保持联系。',
     scene: 6,
     choices: [
-      { text: '第七章: 高考祝福', next: 'chapter7_1' }
+      { text: '生日与高考祝福', next: 'chapter7_1' }
     ]
   },
   {
     id: 'chapter7_1',
     speaker: '旁白',
     avatar: 'narrator',
-    text: '时间过得很快，转眼间就到了6月7日——高考的日子。这天清晨，愿安发来消息。',
-    scene: 7,
+    text: '高考前一天，正好是愿安的生日。于是我便制作了这款生日与高考祝福的游戏给你。烛光映着她的脸，愿安发来消息。',
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_2' }
     ]
@@ -1080,8 +1080,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_2',
     speaker: '愿安',
     avatar: 'yuanan',
-    text: '今天要高考了...有点紧张...但也有点期待...',
-    scene: 7,
+    text: '明天就要高考了...有点紧张...但也有点期待...',
+    scene: 8,
     choices: [
       { text: '"别怕，你已经准备得很好了。"', next: 'chapter7_3a' },
       { text: '"相信自己，你能行的。"', next: 'chapter7_3b' },
@@ -1093,7 +1093,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '别怕，你已经准备得很好了。无论结果如何，你都已经战胜了那个曾经想放弃的自己。这本身就是一种胜利。',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_4' }
     ]
@@ -1102,8 +1102,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_3b',
     speaker: '我',
     avatar: 'me',
-    text: '相信自己。你画过那么多画，每一笔都是你的底气。今天，就像画画一样，尽情发挥吧。',
-    scene: 7,
+    text: '相信自己。你画过那么多画，每一笔都是你的底气。明天，就像画画一样，尽情发挥吧。',
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_4' }
     ]
@@ -1113,7 +1113,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '放轻松，就像平时练习一样。深呼吸，你已经准备好了。记住，无论发生什么，我都为你骄傲。',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_4' }
     ]
@@ -1123,7 +1123,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '愿安',
     avatar: 'yuanan',
     text: '嗯！我会加油的！谢谢你一直陪着我...',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_5' }
     ]
@@ -1133,7 +1133,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '有心跳就会有感受，而当心跳停止了，便没有了感受。所以活着就是为了去感受——愉悦的，难过的，一切的一切。',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_6' }
     ]
@@ -1143,7 +1143,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '斑驳的阳光从窗户射进来，碎入你的眼睛。从此，你颜料里的太阳便醒了。',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_7' }
     ]
@@ -1153,7 +1153,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '愿安',
     avatar: 'yuanan',
     text: '我记住了。谢谢你，一直陪着我。无论结果如何，我都不会忘记这段日子。',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_8' }
     ]
@@ -1163,7 +1163,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '加油，愿安。无论什么时候，你都可以飞翔。',
-    scene: 7,
+    scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_9' }
     ]
@@ -1172,8 +1172,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_9',
     speaker: '旁白',
     avatar: 'narrator',
-    text: '高考第二天，正好是愿安的生日。她发来消息说，刚考完最后一科，就收到了我的生日祝福。',
-    scene: 8,
+    text: '第二天清晨，6月7日——高考的日子。阳光透过窗户洒进来，愿安精神饱满地走进考场。',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_10' }
     ]
@@ -1182,20 +1182,20 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_10',
     speaker: '愿安',
     avatar: 'yuanan',
-    text: '你还记得今天是我的生日...我以为你忘了呢。',
-    scene: 8,
+    text: '今天是高考的日子...我有点紧张，但我会加油的。谢谢你一直陪着我。',
+    scene: 7,
     choices: [
-      { text: '"怎么会忘呢？生日快乐！"', next: 'chapter7_11a' },
-      { text: '"祝你18岁生日快乐！刚刚高考完就长大一岁啦。"', next: 'chapter7_11b' },
-      { text: '"生日快乐！这是你人生新的起点。"', next: 'chapter7_11c' }
+      { text: '"怎么会忘呢？加油！我相信你！"', next: 'chapter7_11a' },
+      { text: '"祝你高考顺利！18岁的你，已经是个大人了。"', next: 'chapter7_11b' },
+      { text: '"加油！这是你人生新的起点。"', next: 'chapter7_11c' }
     ]
   },
   {
     id: 'chapter7_11a',
     speaker: '我',
     avatar: 'me',
-    text: '怎么会忘呢？生日快乐！愿你的每一个生日愿望都能实现。',
-    scene: 8,
+    text: '怎么会忘呢？加油！愿你的每一个愿望都能实现，高考顺利！',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_12' }
     ]
@@ -1204,8 +1204,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_11b',
     speaker: '我',
     avatar: 'me',
-    text: '祝你18岁生日快乐！刚刚高考完就长大一岁啦，这是最特别的成人礼。',
-    scene: 8,
+    text: '祝你高考顺利！18岁的你，已经是个大人了，这是最特别的成人礼。',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_12' }
     ]
@@ -1214,8 +1214,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_11c',
     speaker: '我',
     avatar: 'me',
-    text: '生日快乐！这是你人生新的起点。从今天起，你的人生由你自己书写。',
-    scene: 8,
+    text: '加油！这是你人生新的起点。从今天起，你的人生由你自己书写。',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_12' }
     ]
@@ -1224,19 +1224,19 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_12',
     speaker: '愿安',
     avatar: 'yuanan',
-    text: '谢谢...这是我过得最特别的一个生日。高考结束，愿望实现，还收到了你的祝福。',
-    scene: 8,
+    text: '谢谢...这是我过得最特别的一个生日。有你的祝福，我相信自己能行，高考一定能发挥好。',
+    scene: 7,
     choices: [
-      { text: '"许个愿吧！"', next: 'chapter7_13a' },
-      { text: '"吹蜡烛了吗？"', next: 'chapter7_13b' }
+      { text: '"深呼吸，放轻松。"', next: 'chapter7_13a' },
+      { text: '"记住，我为你骄傲。"', next: 'chapter7_13b' }
     ]
   },
   {
     id: 'chapter7_13a',
     speaker: '我',
     avatar: 'me',
-    text: '许个愿吧！闭上眼睛，想想你想要的未来。希望你的每一个愿望都能成真。',
-    scene: 8,
+    text: '深呼吸，放轻松。闭上眼睛，想想你想要的未来。希望你的每一个愿望都能成真。',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_14' }
     ]
@@ -1245,8 +1245,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_13b',
     speaker: '我',
     avatar: 'me',
-    text: '吹蜡烛了吗？那小小的烛光，就像你一路走来的勇气和坚持。',
-    scene: 8,
+    text: '记住，无论发生什么，我都为你骄傲。你一路走来的勇气和坚持，就是你最大的力量。',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_14' }
     ]
@@ -1255,8 +1255,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_14',
     speaker: '愿安',
     avatar: 'yuanan',
-    text: '我许了一个愿望...希望我们能一直做朋友，希望你也能找到属于你的幸福。',
-    scene: 8,
+    text: '我许了一个愿望...希望高考顺利，希望我们能一直做朋友，希望你也能找到属于你的幸福。',
+    scene: 7,
     choices: [
       { text: '"傻瓜，你幸福就是我最大的幸福。"', next: 'chapter7_15a' },
       { text: '"我们的友谊会一直延续下去的。"', next: 'chapter7_15b' }
@@ -1267,7 +1267,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '傻瓜，你幸福就是我最大的幸福。能看到你重新找回笑容，比什么都重要。',
-    scene: 8,
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_16' }
     ]
@@ -1277,7 +1277,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '我们的友谊会一直延续下去的。无论你走到哪里，我都会为你加油。',
-    scene: 8,
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_16' }
     ]
@@ -1287,7 +1287,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '旁白',
     avatar: 'narrator',
     text: '那个夜晚，愿安发来一张照片——一个精致的生日蛋糕，蜡烛的火焰在黑暗中跳跃，映照着她灿烂的笑容。蛋糕上写着："吴佳琪，18岁快乐！"',
-    scene: 8,
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_17' }
     ]
@@ -1297,7 +1297,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '愿安',
     avatar: 'yuanan',
     text: '我把蛋糕分成两份，一份给自己，一份...等你来的时候，请你吃。',
-    scene: 8,
+    scene: 7,
     choices: [
       { text: '"好，我一定会来。"', next: 'chapter7_18a' },
       { text: '"那你要给我留最大的一块哦！"', next: 'chapter7_18b' }
@@ -1308,7 +1308,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '好，我一定会来。到时候我们一起吃蛋糕，一起看海，一起实现今天的约定。',
-    scene: 8,
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_end' }
     ]
@@ -1318,7 +1318,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '我',
     avatar: 'me',
     text: '那你要给我留最大的一块哦！说定了，我一定会去找你的。',
-    scene: 8,
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'chapter7_end' }
     ]
@@ -1327,8 +1327,8 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_end',
     speaker: '旁白',
     avatar: 'narrator',
-    text: '那个夜晚，蜡烛的光芒照亮了愿安的脸庞，也照亮了她未来的路。从黑暗到光明，从绝望到希望，这就是成长的力量。',
-    scene: 8,
+    text: '阳光洒进考场，照亮了愿安前方的路。从黑暗到光明，从绝望到希望，这就是成长的力量。',
+    scene: 7,
     choices: [
       { text: '点击继续...', next: 'ending_1' }
     ]

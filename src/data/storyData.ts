@@ -171,7 +171,7 @@ export const storyData: StoryData = {
       title: "愿安",
       background: "bg-gradient-to-b from-gold/20 via-pink/30 to-blue/20",
       content: [
-        "高考结束那天，是她的十八岁生日。",
+        "高考前一天，正好是愿安的生日。",
         "",
         "蛋糕上插着十八根蜡烛，烛光映着她的脸。",
         "她双手合十，闭眼许愿。",
