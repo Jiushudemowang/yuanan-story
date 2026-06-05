@@ -1,125 +1,114 @@
-# 跨设备访问指南
+# 部署指南 — 腾讯云 COS
 
-## 当前服务器状态
+## 目标
 
-- WSL IP: `10.19.135.225`
-- 端口: `5173`
-- 监听: `0.0.0.0:5173` (所有接口)
+让国内手机/电脑都能秒开这个故事页面，微信里直接点开就能看。
 
-## Windows 浏览器访问
+## 方案：腾讯云 COS 静态网站
 
-### 方法 1: 直接访问 WSL IP (推荐)
+| 项目 | 费用 |
+|---|---|
+| 存储 10MB | ~¥0.0001/月 |
+| 流量 1GB | ~¥0.12-0.24 |
+| 发给 100 人看完 | 几毛钱 |
 
-在 Windows 浏览器地址栏输入：
+---
 
-```
-http://10.19.135.225:5173
-```
+## 方式一：网页拖拽上传（推荐，最简单）
 
-### 方法 2: localhost (可能不行)
+### Step 1：登录腾讯云
 
-```
-http://localhost:5173
-```
+打开 https://console.cloud.tencent.com/cos
 
-WSL2 默认会自动转发 localhost，但有时不工作。
+用**微信扫码**登录（不需要提前注册，扫码自动创建账号）。
 
-### 方法 3: 配置 Windows 端口转发 (一劳永逸)
+### Step 2：创建存储桶
 
-如果方法 1 打不开，以**管理员身份**打开 PowerShell，执行：
+1. 点击【创建存储桶】
+2. 填写：
+   - **名称**：`yuanan-story`（自定义，全局唯一）
+   - **地域**：选离你最近的（如**广州**、北京、上海）
+   - **访问权限**：**公有读私有写**
+3. 点击【创建】
 
-```powershell
-netsh interface portproxy add v4tov4 listenport=5173 listenaddress=0.0.0.0 connectport=5173 connectaddress=10.19.135.225
-```
+### Step 3：开启静态网站
 
-配置完后，以下地址都可以访问：
-- `http://localhost:5173`
-- `http://127.0.0.1:5173`
-- `http://10.19.135.225:5173`
+1. 进入刚创建的存储桶
+2. 左侧菜单 →【基础配置】→【静态网站】
+3. 打开开关：
+   - **索引文档**：`index.html`
+   - **错误文档**：`index.html`（单页应用用）
+4. 保存
 
-查看已配置的转发：
-```powershell
-netsh interface portproxy show all
-```
+### Step 4：上传文件
 
-删除转发：
-```powershell
-netsh interface portproxy delete v4tov4 listenport=5173 listenaddress=0.0.0.0
-```
+1. 左侧菜单 →【文件列表】
+2. 点击【上传文件】→【选择文件夹】
+3. 选择项目里的 `dist/` 文件夹（包含 index.html + 长岛的海.mp3）
+4. 等待上传完成
 
-## 手机端访问
+### Step 5：获取链接
 
-### 前提条件
-
-手机和电脑必须在**同一个 WiFi 网络**下。
-
-### 步骤
-
-1. 在 Windows 命令提示符里查看电脑 IP：
-   ```cmd
-   ipconfig
+1. 回到【静态网站】页面
+2. 复制【访问节点】里的 URL
+3. 格式类似：
    ```
-   找到 WiFi 适配器的 IPv4 地址（如 `192.168.1.100`）
-
-2. 确保 WSL 端口转发已配置（见上面的 PowerShell 命令）
-
-3. 手机浏览器访问：
+   http://yuanan-story.cos-website-ap-guangzhou.myqcloud.com
    ```
-   http://192.168.1.100:5173
-   ```
+4. 把这个链接发给她，微信里点开直接看
 
-### 如果手机打不开
+---
 
-可能是 Windows 防火墙拦截了。以管理员身份打开 PowerShell：
+## 方式二：Python 脚本一键上传
 
-```powershell
-# 允许 5173 端口通过防火墙
-netsh advfirewall firewall add rule name="Vite Dev Server" dir=in action=allow protocol=tcp localport=5173
+### 前提
+
+```bash
+pip install cos-python-sdk-v5
 ```
 
-## 部署到公网（让任何人都能访问）
+### 获取密钥
 
-开发服务器只适合本地测试。要让别人访问，需要构建并部署：
+1. 访问 https://console.cloud.tencent.com/cam/capi
+2. 点击【新建密钥】
+3. 复制 SecretId 和 SecretKey
 
-### 1. 构建静态文件
+### 修改配置
+
+打开 `deploy.py`，修改顶部的 CONFIG：
+
+```python
+CONFIG = {
+    "secret_id": "AKIDxxxxxxxxxxxxxxxx",   # 你的 SecretId
+    "secret_key": "xxxxxxxxxxxxxxxx",      # 你的 SecretKey
+    "region": "ap-guangzhou",              # 存储桶地域
+    "bucket": "yuanan-story",              # 存储桶名称
+    "dist_dir": "./dist",
+}
+```
+
+### 执行上传
 
 ```bash
 cd ~/cc_work/动画生成
-npm run build
+python deploy.py
 ```
 
-构建产物在 `dist/` 目录下。
+上传完成后，脚本会打印访问链接。
 
-### 2. 部署选项
+---
 
-| 方式 | 步骤 | 适合场景 |
-|------|------|---------|
-| **Vercel** | 注册 vercel.com → 连接 GitHub → 导入项目 → 自动部署 | 最简单，免费 |
-| **GitHub Pages** | 推送到 GitHub → Settings → Pages → 选择分支 | 免费，静态 |
-| **Netlify** | 注册 netlify.com → 拖拽 dist 文件夹 | 最简单，免费 |
-| **腾讯云 COS** | 上传 dist 到 COS 存储桶 → 开启静态网站 | 国内访问快 |
-| **阿里云 OSS** | 上传 dist 到 OSS → 开启静态网站 | 国内访问快 |
+## 验证
 
-### 3. 推荐：Vercel 部署 (最快)
+1. 用**手机浏览器**打开链接，确认能正常显示
+2. 点击【开始阅读】进入故事，确认音频能播放
+3. 刷新页面，确认回到首页（不自动恢复进度）
+4. 测试【上一步】按钮能正常回退
 
-```bash
-# 安装 Vercel CLI
-npm i -g vercel
+---
 
-# 登录并部署
-cd ~/cc_work/动画生成
-vercel --prod
-```
+## 注意事项
 
-部署后得到一个 `https://xxx.vercel.app` 的地址，任何人、任何设备都能访问。
-
-## 响应式适配说明
-
-项目已经做了移动端适配：
-
-- `index.html` 已设置 viewport: `width=device-width, initial-scale=1.0`
-- 所有场景组件使用 Tailwind 响应式前缀：`w-40 md:w-52`（手机用小尺寸，桌面用大尺寸）
-- 角色 SVG 使用 viewBox，自动缩放
-- 对话 UI 固定底部，适配各种屏幕高度
-
-测试方法：在浏览器里按 F12，切换到手机模式，选择 iPhone 或 Android 设备尺寸。
+- **音频文件**（8MB）会占用流量，如果访问量很大才需要考虑 CDN
+- **HTTPS**：腾讯云 COS 默认支持 HTTPS，链接可以直接用 `https://`
+- **自定义域名**（可选）：如果想用好看的域名（如 `yuanan.cc`），可以在 COS 控制台绑定自定义域名

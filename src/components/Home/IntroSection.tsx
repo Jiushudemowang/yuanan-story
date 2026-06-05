@@ -23,7 +23,7 @@ export default function IntroSection() {
           </svg>
           
           <p className="hand-text text-lg md:text-xl text-brown/80 leading-relaxed pl-8">
-            暑假期间，"我"接到了一个特别的任务——帮助一位心理脆弱的艺术生女生。
+            暑假期间，"我"接到了一个特别的任务——帮助一位看似"心理脆弱"的艺术生女生。
             她想学好文化课，却因教育资源匮乏而倍感无助。
             于是，一段关于数学、绘画、救赎与成长的故事，在两个灵魂之间悄然展开...
           </p>

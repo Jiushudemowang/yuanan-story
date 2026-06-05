@@ -65,13 +65,26 @@ function YuananHead({
       {/* 头 */}
       <circle cx="58" cy="46" r="21" fill="#FFE4E1" stroke="#8B7355" strokeWidth="2.5" />
 
-      {/* 头发 */}
-      <path d="M37 42 Q36 24 48 20 Q58 16 70 22 Q76 32 74 44" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.5" />
+      {/* 头顶头发 */}
+      <path d="M37 45 Q36 25 48 18 Q58 14 70 20 Q78 30 77 45 Q70 38 58 36 Q46 38 37 45" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.5" />
+      {/* 左侧长发（不挡脸） */}
+      <path d="M37 45 Q32 55 34 75 Q36 92 42 98 Q48 92 46 75 Q44 58 42 48" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.5" />
+      {/* 右侧长发（不挡脸） */}
+      <path d="M77 45 Q82 55 80 75 Q78 92 72 98 Q66 92 68 75 Q70 58 72 48" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.5" />
       {/* 刘海 */}
       <path d="M42 28 Q48 22 54 26 Q58 24 62 28 Q66 24 70 30" stroke="#4A4035" strokeWidth="1.2" fill="none" />
-      {/* 鬓角 */}
-      <path d="M37 42 Q35 52 38 58" stroke="#4A4035" strokeWidth="1.5" fill="none" />
-      <path d="M79 42 Q81 52 78 58" stroke="#4A4035" strokeWidth="1.5" fill="none" />
+      {/* 长发线条 */}
+      <path d="M36 48 Q30 68 36 92" stroke="#4A4035" strokeWidth="1.5" fill="none" />
+      <path d="M80 48 Q86 68 80 92" stroke="#4A4035" strokeWidth="1.5" fill="none" />
+
+      {/* 蝴蝶结 */}
+      <g transform="translate(58, 14)">
+        <path d="M-2 0 Q-10 -6 -12 2 Q-10 8 -2 4" fill="#FFB6C1" stroke="#D47878" strokeWidth="1" />
+        <path d="M2 0 Q10 -6 12 2 Q10 8 2 4" fill="#FFB6C1" stroke="#D47878" strokeWidth="1" />
+        <rect x="-2" y="-1" width="4" height="5" rx="1" fill="#FF69B4" stroke="#D47878" strokeWidth="0.8" />
+        <path d="M0 4 Q-3 10 -2 14" stroke="#FF69B4" strokeWidth="1.2" fill="none" />
+        <path d="M0 4 Q3 10 2 14" stroke="#FF69B4" strokeWidth="1.2" fill="none" />
+      </g>
 
       {/* 眼睛 */}
       <motion.g
@@ -225,8 +238,8 @@ export default function CharacterYuanan({
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
             <ellipse cx="58" cy="108" rx="20" ry="14" fill="#FFE4E1" stroke={bodyStroke} strokeWidth="2" />
-            {/* 头发覆盖 */}
-            <path d="M38 100 Q36 88 46 82 Q58 78 70 84 Q76 92 74 102" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.5" />
+            {/* 长发覆盖 */}
+            <path d="M36 100 Q32 82 44 76 Q58 72 72 78 Q82 88 78 102 Q82 118 72 128 Q58 134 44 128 Q34 118 36 100" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.5" />
             {/* 露出的一只眼睛（闭着流泪） */}
             <path d="M48 105 Q52 103 56 105" stroke="#5D4037" strokeWidth="1.5" fill="none" />
             {/* 眼泪滴落 */}
@@ -427,12 +440,12 @@ export default function CharacterYuanan({
             animate={{ d: ['M58 68 Q58 80 56 90', 'M58 68 Q60 82 62 92', 'M58 68 Q58 80 56 90'] }}
             transition={{ duration: 1, repeat: Infinity }}
           />
-          {/* 头发 */}
-          <path d="M46 44 Q44 32 52 28 Q58 24 66 30 Q70 38 68 46" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.2" />
-          <path d="M50 30 Q54 26 58 28" stroke="#4A4035" strokeWidth="0.8" fill="none" />
-          <path d="M58 26 Q64 28 66 34" stroke="#4A4035" strokeWidth="0.8" fill="none" />
-          <path d="M44 36 Q42 46 44 52" stroke="#4A4035" strokeWidth="1" fill="none" />
-          <path d="M72 36 Q74 46 72 52" stroke="#4A4035" strokeWidth="1" fill="none" />
+          {/* 长发 */}
+          <path d="M44 44 Q40 28 52 24 Q58 20 68 26 Q76 36 72 46 Q76 60 70 74 Q62 78 54 74 Q46 78 42 74 Q38 60 44 44" fill="#6B5B4F" stroke="#4A4035" strokeWidth="1.2" />
+          <path d="M50 28 Q54 24 58 26" stroke="#4A4035" strokeWidth="0.8" fill="none" />
+          <path d="M58 24 Q64 26 66 32" stroke="#4A4035" strokeWidth="0.8" fill="none" />
+          <path d="M42 44 Q38 58 42 72" stroke="#4A4035" strokeWidth="1" fill="none" />
+          <path d="M74 44 Q78 58 74 72" stroke="#4A4035" strokeWidth="1" fill="none" />
           {/* 双手放在身侧 */}
           <path d="M28 92 Q20 120 28 142" stroke={bodyStroke} strokeWidth="2" fill="none" />
           <path d="M88 92 Q96 120 88 142" stroke={bodyStroke} strokeWidth="2" fill="none" />

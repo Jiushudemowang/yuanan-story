@@ -69,7 +69,7 @@ export const dialogueData: Dialogue[] = [
     id: 'intro_4',
     speaker: '同学',
     avatar: 'friend',
-    text: '她心理状态不太好，有过消极的念头。家里条件一般，想靠文化课考个好大学，但数学总是跟不上...',
+    text: '她心理状态不太好，有过消极的念头。与家里的关系不太好，想靠文化课考个好大学，但数学总是跟不上...',
     scene: 1,
     choices: [
       { text: '点击继续...', next: 'intro_5' }
@@ -145,7 +145,7 @@ export const dialogueData: Dialogue[] = [
     text: '你好...我是愿安。',
     scene: 1,
     choices: [
-      { text: '"你好，我是来帮你学数学的。"', next: 'first_meeting_3a' },
+      { text: '"你好，我是来帮你学数学的。我叫cc"', next: 'first_meeting_3a' },
       { text: '"你好，很高兴认识你。"', next: 'first_meeting_3b' },
       { text: '"你好，我是同学介绍来的。"', next: 'first_meeting_3c' }
     ]
@@ -1286,7 +1286,7 @@ export const dialogueData: Dialogue[] = [
     id: 'chapter7_16',
     speaker: '旁白',
     avatar: 'narrator',
-    text: '那个夜晚，愿安发来一张照片——一个精致的生日蛋糕，蜡烛的火焰在黑暗中跳跃，映照着她灿烂的笑容。蛋糕上写着："愿安，18岁快乐！"',
+    text: '那个夜晚，愿安发来一张照片——一个精致的生日蛋糕，蜡烛的火焰在黑暗中跳跃，映照着她灿烂的笑容。蛋糕上写着："吴佳琪，18岁快乐！"',
     scene: 8,
     choices: [
       { text: '点击继续...', next: 'chapter7_17' }
@@ -1410,7 +1410,7 @@ export const dialogueData: Dialogue[] = [
     speaker: '旁白',
     avatar: 'narrator',
     text: '一年后，我收到了一个快递。打开一看，是一幅画——画中有两个身影，站在海边，望着远方的日出。旁边写着：谢谢你，让我学会飞翔。',
-    scene: 7,
+    scene: 9,
     choices: [
       { text: '"这是最好的礼物。"', next: 'end_a' },
       { text: '"我们的故事还在继续。"', next: 'end_b' }
@@ -1420,28 +1420,28 @@ export const dialogueData: Dialogue[] = [
     id: 'end_a',
     speaker: '我',
     avatar: 'me',
-    text: '我把这幅画挂在了房间里。每次看到它，我都会想起那个夏天，那个勇敢的女孩，以及那段相互救赎的时光。',
-    scene: 7,
+    text: '这是最好的礼物。我会好好珍藏它。愿安，我们的故事，还没有结束。',
+    scene: 9,
     choices: [
-      { text: '故事结束', next: 'end' }
+      { text: '未完待续', next: 'end' }
     ]
   },
   {
     id: 'end_b',
     speaker: '我',
     avatar: 'me',
-    text: '我们的故事还在继续。愿安去了海边的城市上大学，继续着她的绘画梦想。而我，也在她的影响下，找到了自己的方向。',
-    scene: 7,
+    text: '我们的故事还在继续。无论未来如何，我都会陪她一起走下去。愿安，愿你平安，愿我们的故事，永远未完待续。',
+    scene: 9,
     choices: [
-      { text: '故事结束', next: 'end' }
+      { text: '未完待续', next: 'end' }
     ]
   },
   {
     id: 'end',
     speaker: '旁白',
     avatar: 'narrator',
-    text: '【完】\n\n愿每一个灵魂都能被温柔以待，愿每一个努力的人都能得到应有的回报。\n\n——这是一个关于救赎与成长的故事，献给每一个曾经迷茫但从未放弃的人。\n\n愿安，愿你平安。',
-    scene: 7,
+    text: '【未完待续】\n\n愿每一个灵魂都能被温柔以待，愿每一个努力的人都能得到应有的回报。\n\n——这是一个关于救赎与成长的故事，献给每一个曾经迷茫但从未放弃的人。\n\n愿安，愿你平安。我们的故事，还在继续...',
+    scene: 9,
     choices: [
       { text: '重新开始', next: 'intro_1' }
     ]

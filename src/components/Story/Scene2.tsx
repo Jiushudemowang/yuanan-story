@@ -127,6 +127,63 @@ function SketchPaper({ className = '' }: { className?: string }) {
   );
 }
 
+/* ───── 雏菊水彩画 ───── */
+
+function DaisyPainting({ className = '' }: { className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1, delay: 0.3 }}
+    >
+      <svg viewBox="0 0 140 100" className="w-full h-full">
+        {/* 纸张 */}
+        <rect x="2" y="2" width="136" height="96" fill="#FDF6E3" stroke="#8B7355" strokeWidth="1" rx="2" />
+        {/* 水痕晕染效果 */}
+        <ellipse cx="70" cy="55" rx="45" ry="35" fill="#E8F4E8" opacity="0.4" />
+        <ellipse cx="50" cy="45" rx="20" ry="15" fill="#FFF5E6" opacity="0.3" />
+        <ellipse cx="90" cy="60" rx="18" ry="12" fill="#FFE4E1" opacity="0.3" />
+        {/* 花瓣 — 白色带点淡黄 */}
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
+          const rad = (angle * Math.PI) / 180;
+          const x1 = 70 + 12 * Math.cos(rad);
+          const y1 = 52 + 10 * Math.sin(rad);
+          const x2 = 70 + 28 * Math.cos(rad);
+          const y2 = 52 + 24 * Math.sin(rad);
+          return (
+            <ellipse
+              key={i}
+              cx={(x1 + x2) / 2}
+              cy={(y1 + y2) / 2}
+              rx="10"
+              ry="6"
+              fill={i % 2 === 0 ? '#FFFFF0' : '#FFF8DC'}
+              stroke="#E8D4A8"
+              strokeWidth="0.6"
+              opacity="0.9"
+              transform={`rotate(${angle + 90}, ${(x1 + x2) / 2}, ${(y1 + y2) / 2})`}
+            />
+          );
+        })}
+        {/* 花心 */}
+        <circle cx="70" cy="52" r="10" fill="#FFD700" stroke="#DAA520" strokeWidth="0.8" opacity="0.85" />
+        <circle cx="67" cy="50" r="2" fill="#FFA500" opacity="0.5" />
+        <circle cx="73" cy="54" r="1.5" fill="#FFA500" opacity="0.4" />
+        {/* 花茎 */}
+        <path d="M70 62 Q68 75 72 88" stroke="#7CB342" strokeWidth="2" fill="none" opacity="0.7" />
+        {/* 叶子 */}
+        <ellipse cx="65" cy="72" rx="6" ry="3" fill="#9CCC65" stroke="#7CB342" strokeWidth="0.5" opacity="0.6" transform="rotate(-20, 65, 72)" />
+        {/* 未完成的水痕 */}
+        <path d="M110 30 Q115 40 112 55" stroke="#87CEEB" strokeWidth="1.5" fill="none" opacity="0.25" />
+        <path d="M20 70 Q18 80 22 88" stroke="#D4A574" strokeWidth="1" fill="none" opacity="0.2" />
+        {/* 铅笔轮廓线（未完成感） */}
+        <path d="M70 25 Q85 30 95 40" stroke="#8B7355" strokeWidth="0.5" fill="none" opacity="0.3" strokeDasharray="3,2" />
+      </svg>
+    </motion.div>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════
    Scene2 — 数学课堂
    ═══════════════════════════════════════════════════════ */
@@ -173,6 +230,11 @@ export default function Scene2() {
       {/* 草稿纸（放在桌上） */}
       <div className="absolute bottom-56 left-[52%] md:left-[54%] w-28 md:w-36 h-20 md:h-24 z-20">
         <SketchPaper />
+      </div>
+
+      {/* 雏菊水彩画（放在桌上） */}
+      <div className="absolute bottom-56 left-[68%] md:left-[70%] w-20 md:w-28 h-14 md:h-20 z-20">
+        <DaisyPainting />
       </div>
 
       {/* 右下盆栽 */}

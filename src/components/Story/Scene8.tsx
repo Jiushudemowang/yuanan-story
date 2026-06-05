@@ -258,7 +258,7 @@ export default function Scene8() {
       </div>
 
       {/* 对话气泡 */}
-      <SpeechBubble text="愿安，18岁生日快乐！" x="50%" y="22%" delay={1} />
+      <SpeechBubble text="吴佳琦，18岁快乐，也成大人了" x="50%" y="22%" delay={1} />
       <SpeechBubble text="吹蜡烛吧~" x="65%" y="18%" delay={2.5} />
 
       {/* 金色尘埃 */}
